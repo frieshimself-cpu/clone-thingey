@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Your site is live 🎉</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --card: #161b22;
+      --border: #30363d;
+      --text: #e6edf3;
+      --muted: #9da7b3;
+      --accent: #4ade80;
+      --accent-soft: #163a2b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 2rem 1.25rem;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: radial-gradient(1200px 600px at 50% -10%, #15351f 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .card {
+      width: 100%;
+      max-width: 640px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2.25rem;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.45);
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 0.8rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 0.35rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid #1f6f43;
+    }
+    h1 { font-size: 1.9rem; margin: 1.1rem 0 0.5rem; }
+    p { color: var(--muted); margin: 0.5rem 0; }
+    .steps {
+      margin: 1.5rem 0 0;
+      padding: 0;
+      list-style: none;
+      counter-reset: step;
+    }
+    .steps li {
+      position: relative;
+      padding: 0.6rem 0 0.6rem 2.6rem;
+      border-top: 1px solid var(--border);
+    }
+    .steps li::before {
+      counter-increment: step;
+      content: counter(step);
+      position: absolute;
+      left: 0;
+      top: 0.65rem;
+      width: 1.7rem;
+      height: 1.7rem;
+      display: grid;
+      place-items: center;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid #1f6f43;
+      border-radius: 50%;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+    code {
+      background: #0b0f14;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.1rem 0.4rem;
+      font-size: 0.9em;
+      color: #e6edf3;
+    }
+    .foot {
+      margin-top: 1.75rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      padding-top: 1rem;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <span class="badge">● It works</span>
+    <h1>Your website host is ready</h1>
+    <p>
+      This page is being served live from GitHub Pages. This is your
+      placeholder &mdash; replace it with your own site whenever you like.
+    </p>
+
+    <ol class="steps">
+      <li>
+        Open this repository on GitHub and click
+        <strong>Add file → Upload files</strong> (or drag files onto the page).
+      </li>
+      <li>
+        Drop in your <code>index.html</code> and any other files
+        (CSS, JS, images). Your <code>index.html</code> becomes the home page.
+      </li>
+      <li>
+        Click <strong>Commit changes</strong>. Wait about a minute &mdash;
+        refresh this URL and your site is live.
+      </li>
+    </ol>
+
+    <p class="foot">
+      Tip: use <strong>relative</strong> links like <code>styles.css</code> or
+      <code>./images/logo.png</code> &mdash; not <code>/styles.css</code> &mdash;
+      because the site is served from a sub-folder.
+    </p>
+  </main>
+</body>
+</html>

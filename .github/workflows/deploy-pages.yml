@@ -1,0 +1,59 @@
+name: Deploy website to GitHub Pages
+
+# Publishes whatever is in the repository to GitHub Pages every time you push
+# or upload a file. No build step — your files are served exactly as they are.
+
+on:
+  push:
+    branches:
+      - main
+      - master
+      - claude/gifted-fermi-2luyq3
+  # Lets you re-run the deploy by hand from the Actions tab
+  workflow_dispatch:
+
+# Permissions the deploy needs
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Only one deploy at a time; let an in-progress one finish
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+        with:
+          # Turn Pages on automatically the first time this runs
+          enablement: true
+
+      - name: Stage the website files
+        run: |
+          mkdir -p _site
+          # Copy everything except git/CI internals into the folder that gets published
+          rsync -a \
+            --exclude '.git' \
+            --exclude '.github' \
+            --exclude '_site' \
+            ./ _site/
+
+      - name: Upload the website as a Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
